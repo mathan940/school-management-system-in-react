@@ -5,7 +5,7 @@ export default function DeleteStudent({ deleteStudent }) {
   const [rollno, setRollno] = useState("");
 
   const handleDelete = () => {
-    if (!rollno) return;
+    if (!rollno || !deleteStudent) return;
     deleteStudent(rollno);
     setRollno("");
   };

@@ -1,36 +1,102 @@
+/* Navbar container */
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 30px;
-  background-color: #1e90ff;
-  color: white;
-  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  padding: 8px 20px;
+  background-color: #1e90ff; /* keep original */
+  color: #fff;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  font-family: 'Arial', sans-serif;
+  height: auto; /* auto height for submenu expansion */
 }
 
+/* Logo / Title */
 .navbar h2 {
-  font-size: 1.8rem;
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
+/* Nav list */
 .navbar ul {
   display: flex;
+  align-items: center;
   list-style: none;
-  gap: 20px;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
 }
 
+/* Links */
 .navbar a {
-  color: white;
+  color: #fff;
   text-decoration: none;
   padding: 6px 12px;
   border-radius: 6px;
-  transition: background 0.3s;
+  font-size: 0.9rem;
+  transition: background-color 0.25s ease, transform 0.2s ease;
 }
 
 .navbar a:hover {
-  background-color: rgba(255,255,255,0.2);
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
 }
 
 .navbar a.active {
-  background-color: rgba(255,255,255,0.4);
-  font-weight: bold;
+  background-color: rgba(255, 255, 255, 0.35);
+  font-weight: 600;
+}
+
+/* Parent menu items (for submenu) */
+.navbar li {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Submenu container */
+.submenu {
+  list-style: none;
+  position: absolute;
+  top: 100%; /* right below parent */
+  left: 0;
+  background-color: #1e90ff; /* keep original */
+  padding: 8px 0;
+  min-width: 180px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  display: none; /* JS toggle shows it */
+  z-index: 10;
+}
+
+/* Show submenu on parent click (add JS toggle) */
+.navbar li.show .submenu {
+  display: block;
+}
+
+/* Submenu items */
+.submenu li {
+  margin: 0;
+}
+
+.submenu li a {
+  display: block;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+.submenu li a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: none;
+}
+
+/* Optional: pointer cursor for parent menu text */
+.navbar li > span {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }

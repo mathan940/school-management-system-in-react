@@ -1,46 +1,86 @@
+/* Full screen container */
 .login-container {
-  max-width: 400px;
-  margin: 100px auto;
-  padding: 30px 20px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  height: 100vh;
   display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
+  background: linear-gradient(135deg, #6fb1fc, #4364f7); /* subtle gradient */
+  font-family: 'Arial', sans-serif;
 }
 
-.login-container h2 {
+/* Card */
+.login-card {
+  background-color: #fff;
+  padding: 30px 35px;
+  width: 320px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Title */
+.login-card h2 {
   margin-bottom: 20px;
+  font-size: 1.6rem;
+  color: #111827;
+  font-weight: 600;
 }
 
-.login-container input {
+/* Inputs */
+.login-card input {
   width: 100%;
-  padding: 10px 12px;
-  margin: 8px 0;
-  border: 1px solid #ccc;
+  padding: 12px 14px;
+  margin: 10px 0;
   border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Focus effect */
+.login-card input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.3);
   outline: none;
-  transition: border 0.3s;
 }
 
-.login-container input:focus {
-  border-color: #1e90ff;
-}
-
-.login-container button {
+/* Button */
+.login-card button {
   width: 100%;
-  padding: 10px;
-  margin-top: 12px;
-  background-color: #1e90ff;
-  color: white;
-  font-weight: bold;
+  padding: 12px;
+  margin-top: 15px;
+  background-color: #2563eb;
+  color: #fff;
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.3s;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-.login-container button:hover {
-  background-color: #0f6cd4;
+.login-card button:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* Placeholder styling */
+.login-card input::placeholder {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* Responsive tweaks */
+@media (max-width: 400px) {
+  .login-card {
+    width: 90%;
+    padding: 25px;
+  }
 }
